@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:25:32 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:13:40 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -14,10 +14,10 @@ import matplotlib.backends.backend_agg
 # main function
 def main ():
     # data file
-    file_data = 'appy_s15_01_00.data'
+    file_data = 'ai_s05a_01_00.data'
 
     # figure file
-    file_fig = 'appy_s15_01_01.png'
+    file_fig = 'ai_s05a_01_01.png'
 
     # lists for storing data
     list_a_x = []
