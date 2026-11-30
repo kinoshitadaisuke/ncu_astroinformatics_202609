@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:28:13 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:14:41 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -10,7 +10,7 @@ import numpy
 # main function
 def main ():
     # output file name
-    file_output = 'appy_s15_03_00.data'
+    file_output = 'ai_s05a_03_00.data'
 
     # making a random number generator
     rng = numpy.random.default_rng ()
