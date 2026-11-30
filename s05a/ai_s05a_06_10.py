@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:43:47 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:18:00 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -23,7 +23,7 @@ def main ():
     file_class = 'ast_taxonomy/data/taxonomy10.tab'
 
     # output file
-    file_output = 'appy_s15_06_10.png'
+    file_output = 'ai_s05a_06_10.png'
 
     # making empty dictionaries for storing data
     colour_ub     = {}
