@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:54:25 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:19:21 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -10,7 +10,7 @@ import numpy
 # main function
 def main ():
     # output file name
-    file_output = 'appy_s15_08_00.data'
+    file_output = 'ai_s05a_08_00.data'
 
     # size of group A
     n_A = 100
