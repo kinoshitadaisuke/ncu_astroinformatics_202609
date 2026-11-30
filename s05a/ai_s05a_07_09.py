@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:50:18 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:19:06 (UT+08:00) daisuke>
 #
 
 # importing scikit-learn module
@@ -11,10 +11,10 @@ import sklearn.inspection
 # main function
 def main ():
     # training data file
-    file_training = 'appy_s15_07_08_training.data'
+    file_training = 'ai_s05a_07_08_training.data'
 
     # testing data file
-    file_testing = 'appy_s15_07_08_testing.data'
+    file_testing = 'ai_s05a_07_08_testing.data'
 
     # making empty lists for storing data
     list_training_number   = []
