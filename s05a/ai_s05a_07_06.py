@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:49:20 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:18:46 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -33,7 +33,7 @@ def main ():
     ]
 
     # output file
-    file_output = 'appy_s15_07_06.png'
+    file_output = 'ai_s05a_07_06.png'
 
     # making empty dictionaries for storing data
     dic_subclass = {}
