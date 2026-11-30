@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:42:01 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:17:17 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -17,7 +17,7 @@ def main ():
     file_ubv = 'compil.ast.ubv-photometry/data/ubvmean.tab'
 
     # output file
-    file_output = 'appy_s15_06_04.png'
+    file_output = 'ai_s05a_06_04.png'
 
     # making empty lists for storing data
     list_ub     = []
