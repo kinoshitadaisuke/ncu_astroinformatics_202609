@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:23:41 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:12:50 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -10,7 +10,7 @@ import numpy
 # main function
 def main ():
     # output file name
-    file_output = 'appy_s15_00_00.data'
+    file_output = 'ai_s05a_00_00.data'
 
     # mean value of feature X for group A
     mean_A_X = 1.0
