@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:50:00 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:19:00 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -29,10 +29,10 @@ def main ():
     ]
 
     # output file for training dataset
-    file_training = 'appy_s15_07_08_training.data'
+    file_training = 'ai_s05a_07_08_training.data'
 
     # output file for testing dataset
-    file_testing = 'appy_s15_07_08_testing.data'
+    file_testing = 'ai_s05a_07_08_testing.data'
 
     # making empty dictionaries for storing data
     dic_subclass = {}
