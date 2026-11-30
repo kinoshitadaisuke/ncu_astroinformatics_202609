@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:48:08 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:18:23 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -17,7 +17,7 @@ def main ():
     file_sdss = 'gbo.sdss-moc.phot/data/sdssmocadr4.tab'
 
     # output file
-    file_output = 'appy_s15_07_02.png'
+    file_output = 'ai_s05a_07_02.png'
 
     # making empty dictionary to store data
     colours = {}
