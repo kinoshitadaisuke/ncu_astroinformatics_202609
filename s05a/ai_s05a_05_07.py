@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:38:19 (UT+08:00) daisuke>
+# Time-stamp: <2026/11/30 09:16:22 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -10,13 +10,13 @@ import numpy
 # main function
 def main ():
     # data file
-    file_data = 'appy_s15_05_05.data'
+    file_data = 'ai_s05a_05_05.data'
 
     # output file for training dataset
-    file_training = 'appy_s15_05_07_training.data'
+    file_training = 'ai_s05a_05_07_training.data'
 
     # output file for testing dataset
-    file_testing = 'appy_s15_05_07_testing.data'
+    file_testing = 'ai_s05a_05_07_testing.data'
 
     # fraction of training data
     fraction_training = 0.7
