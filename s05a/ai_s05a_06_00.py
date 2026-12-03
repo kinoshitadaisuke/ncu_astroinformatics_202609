@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:40:50 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 14:27:15 (UT+08:00) daisuke>
 #
 
 # importing urllib module
@@ -16,7 +16,7 @@ def main ():
     ssl._create_default_https_context = ssl._create_unverified_context
 
     # URL of data file
-    url_data = 'https://sbnarchive.psi.edu/pds4/non_mission/compil.ast.ubv-photometry.zip'
+    url_data = 'https://s3b.astro.ncu.edu.tw/ai_202609/data/compil.ast.ubv-photometry.zip'
 
     # output file name
     file_output = 'colour_ubv.zip'
