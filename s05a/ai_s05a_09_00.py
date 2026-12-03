@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:55:37 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 15:24:03 (UT+08:00) daisuke>
 #
 
 # importing argparse
@@ -52,7 +52,8 @@ def main ():
     u_arcmin = astropy.units.arcmin
 
     # name resolver
-    result_simbad = astroquery.simbad.Simbad.query_object (target)
+    sim = astroquery.simbad.Simbad (simbad_server="simbad.harvard.edu")
+    result_simbad = sim.query_object (target)
 
     # coordinate from Simbad
     obj_ra  = result_simbad['ra'][0]
