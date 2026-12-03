@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/30 09:18:52 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 14:59:08 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -17,7 +17,7 @@ import matplotlib.backends.backend_agg
 # main function
 def main ():
     # data file for taxonomic classification
-    file_class = 'ast_taxonomy/data/taxonomy10.tab'
+    file_class = 'ast_taxonomy_v1.1/data/taxonomy10.tab'
 
     # data file for SDSS colour indices
     file_colours = 'gbo.sdss-moc.phot/data/sdssmocadr4.tab'
