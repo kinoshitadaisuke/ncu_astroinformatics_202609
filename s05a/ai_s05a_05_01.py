@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/30 09:15:47 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 11:19:36 (UT+08:00) daisuke>
 #
 
 # importing numpy module
