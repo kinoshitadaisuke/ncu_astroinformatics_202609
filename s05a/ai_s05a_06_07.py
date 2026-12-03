@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/30 09:17:38 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 14:40:21 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -17,7 +17,7 @@ def main ():
     file_ubv = 'compil.ast.ubv-photometry/data/ubvmean.tab'
 
     # data file for taxonomic classification
-    file_class = 'ast_taxonomy/data/taxonomy10.tab'
+    file_class = 'ast_taxonomy_v1.1/data/taxonomy10.tab'
 
     # output file
     file_output = 'ai_s05a_06_07.png'
