@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/27 12:42:36 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 14:39:02 (UT+08:00) daisuke>
 #
 
 # main function
 def main ():
     # data file
-    file_data = 'ast_taxonomy/data/taxonomy10.tab'
+    file_data = 'ast_taxonomy_v1.1/data/taxonomy10.tab'
 
     # opening data file
     with open (file_data, 'r') as fh:
