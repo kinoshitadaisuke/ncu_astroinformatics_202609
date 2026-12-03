@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/11/30 09:18:00 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/03 14:44:22 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -20,7 +20,7 @@ def main ():
     file_albedo = 'compil.ast.albedos/data/albedos.tab'
 
     # data file for taxonomic classification
-    file_class = 'ast_taxonomy/data/taxonomy10.tab'
+    file_class = 'ast_taxonomy_v1.1/data/taxonomy10.tab'
 
     # output file
     file_output = 'ai_s05a_06_10.png'
