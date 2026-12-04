@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/04/23 08:41:31 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/04 11:52:00 (UT+08:00) daisuke>
 #
 
 # importing astropy module
@@ -11,32 +11,38 @@ import astropy.coordinates
 # importing astroquery module
 import astroquery.simbad
 
-# units
-u_ha  = astropy.units.hourangle
-u_deg = astropy.units.deg
+# main function
+def main ():
+    # units
+    u_ha  = astropy.units.hourangle
+    u_deg = astropy.units.deg
 
-# target object name
-target = "Sirius"
+    # target object name
+    target = "Sirius"
 
-# name resolver
-query_result = astroquery.simbad.Simbad.query_object (target)
+    # name resolver
+    query_result = astroquery.simbad.Simbad.query_object (target)
 
-# coordinate from Simbad
-ra  = query_result['ra'][0]
-dec = query_result['dec'][0]
+    # coordinate from Simbad
+    ra  = query_result['ra'][0]
+    dec = query_result['dec'][0]
 
-# using skycoord of astropy
-coord = astropy.coordinates.SkyCoord (ra, dec, frame='icrs', unit=u_deg)
+    # using skycoord of astropy
+    coord = astropy.coordinates.SkyCoord (ra, dec, frame='icrs', unit=u_deg)
 
-# coordinate in decimal degree
-ra_deg  = coord.ra.deg
-dec_deg = coord.dec.deg
+    # coordinate in decimal degree
+    ra_deg  = coord.ra.deg
+    dec_deg = coord.dec.deg
 
-# coordinate in hms and dms format
-ra_hms  = coord.ra.to_string (u_ha)
-dec_dms = coord.dec.to_string (u_deg, alwayssign=True)
+    # coordinate in hms and dms format
+    ra_hms  = coord.ra.to_string (u_ha)
+    dec_dms = coord.dec.to_string (u_deg, alwayssign=True)
 
-# printing result
-print (f"target: {target}")
-print (f" RA  = {ra_hms:>20s} = {ra_deg:10.6f} deg")
-print (f" Dec = {dec_dms:>20s} = {dec_deg:+10.6f} deg")
+    # printing result
+    print (f"target: {target}")
+    print (f" RA  = {ra_hms:>20s} = {ra_deg:10.6f} deg")
+    print (f" Dec = {dec_dms:>20s} = {dec_deg:+10.6f} deg")
+
+# executing main function
+if (__name__ == '__main__'):
+    main ()
