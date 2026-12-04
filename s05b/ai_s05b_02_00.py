@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/04/23 08:42:36 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/04 11:52:37 (UT+08:00) daisuke>
 #
 
 # importing argparse module
@@ -19,90 +19,96 @@ import astroquery.skyview
 # importing ssl module
 import ssl
 
-# allow insecure downloading
-ssl._create_default_https_context = ssl._create_unverified_context
+# main function
+def main ():
+    # allow insecure downloading
+    ssl._create_default_https_context = ssl._create_unverified_context
 
-# units
-u_ha  = astropy.units.hourangle
-u_deg = astropy.units.deg
+    # units
+    u_ha  = astropy.units.hourangle
+    u_deg = astropy.units.deg
 
-# target object name
-target      = 'M1'
+    # target object name
+    target      = 'M1'
 
-# choice of survey data
-survey      = 'DSS2 Red'
+    # choice of survey data
+    survey      = 'DSS2 Red'
 
-# field-of-view of image in arcmin
-fov_arcmin  = 15.0
+    # field-of-view of image in arcmin
+    fov_arcmin  = 15.0
 
-# field-of-view in arcmin
-fov_arcsec = fov_arcmin * 60.0
+    # field-of-view in arcmin
+    fov_arcsec = fov_arcmin * 60.0
 
-# number of pixels of image
-fov_pixel  = int (fov_arcsec)
+    # number of pixels of image
+    fov_pixel  = int (fov_arcsec)
 
-# output file name
-file_output = 'm1.fits'
+    # output file name
+    file_output = 'm1.fits'
 
-# name resolver
-query_result = astroquery.simbad.Simbad.query_object (target)
+    # name resolver
+    query_result = astroquery.simbad.Simbad.query_object (target)
 
-# coordinate from Simbad
-ra  = query_result['ra'][0]
-dec = query_result['dec'][0]
+    # coordinate from Simbad
+    ra  = query_result['ra'][0]
+    dec = query_result['dec'][0]
 
-# using skycoord of astropy
-coord = astropy.coordinates.SkyCoord (ra, dec, frame='icrs', unit=u_deg)
+    # using skycoord of astropy
+    coord = astropy.coordinates.SkyCoord (ra, dec, frame='icrs', unit=u_deg)
 
-# coordinate in decimal degree
-ra_deg  = coord.ra.deg
-dec_deg = coord.dec.deg
+    # coordinate in decimal degree
+    ra_deg  = coord.ra.deg
+    dec_deg = coord.dec.deg
 
-# coordinate in hms and dms format
-ra_hms  = coord.ra.to_string (u_ha)
-dec_dms = coord.dec.to_string (u_deg, alwayssign=True)
+    # coordinate in hms and dms format
+    ra_hms  = coord.ra.to_string (u_ha)
+    dec_dms = coord.dec.to_string (u_deg, alwayssign=True)
 
-# printing result
-print (f"target: {target}")
-print (f" RA  = {ra_hms:>20s} = {ra_deg:10.6f} deg")
-print (f" Dec = {dec_dms:>20s} = {dec_deg:+10.6f} deg")
+    # printing result
+    print (f"target: {target}")
+    print (f" RA  = {ra_hms:>20s} = {ra_deg:10.6f} deg")
+    print (f" Dec = {dec_dms:>20s} = {dec_deg:+10.6f} deg")
 
-# clearing cache
-astroquery.skyview.SkyView.clear_cache ()
+    # clearing cache
+    astroquery.skyview.SkyView.clear_cache ()
 
-# getting a list of images
-list_image = astroquery.skyview.SkyView.get_image_list (position=coord, \
-                                                        survey=survey)
+    # getting a list of images
+    list_image = astroquery.skyview.SkyView.get_image_list (position=coord, \
+                                                            survey=survey)
 
-# printing available images
-print (f"available images")
-print (f" {list_image}")
+    # printing available images
+    print (f"available images")
+    print (f" {list_image}")
 
-# printing status
-print (f"now, downloading image...")
+    # printing status
+    print (f"now, downloading image...")
 
-# getting images
-images = astroquery.skyview.SkyView.get_images (position=coord, \
-                                                survey=survey, \
-                                                pixels=fov_pixel)
+    # getting images
+    images = astroquery.skyview.SkyView.get_images (position=coord, \
+                                                    survey=survey, \
+                                                    pixels=fov_pixel)
 
-# printing status
-print (f"finished downloading image!")
+    # printing status
+    print (f"finished downloading image!")
 
-# image
-image  = images[0]
-header = image[0].header
-data   = image[0].data
+    # image
+    image  = images[0]
+    header = image[0].header
+    data   = image[0].data
 
-# printing image information
-print (image.info ())
+    # printing image information
+    print (image.info ())
 
-# printing status
-print (f"now, writing a FITS file '{file_output}'...")
+    # printing status
+    print (f"now, writing a FITS file '{file_output}'...")
 
-# writing FITS file
-hdu = astropy.io.fits.PrimaryHDU (data=data, header=header)
-hdu.writeto (file_output)
+    # writing FITS file
+    hdu = astropy.io.fits.PrimaryHDU (data=data, header=header)
+    hdu.writeto (file_output)
 
-# printing status
-print (f"finished writing a FITS file '{file_output}'!")
+    # printing status
+    print (f"finished writing a FITS file '{file_output}'!")
+
+# executing main function
+if (__name__ == '__main__'):
+    main ()
