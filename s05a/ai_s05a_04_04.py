@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/03 11:15:47 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/04 11:34:21 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -24,7 +24,7 @@ def main ():
     file_testing = 'ai_s05a_04_02_testing.data'
 
     # figure file
-    file_fig = 'ai_s05a_04_04.pdf'
+    file_fig = 'ai_s05a_04_04.png'
 
     # making empty lists for storing data
     list_a_x               = []
