@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/04/23 08:44:24 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/04 11:54:43 (UT+08:00) daisuke>
 #
 
 # importing numpy module
@@ -10,14 +10,20 @@ import numpy
 # importing astropy module
 import astropy.io.votable
 
-# VOTable file name
-file_votable = "m3.vot.gz"
+# main function
+def main ():
+    # VOTable file name
+    file_votable = "m3.vot.gz"
 
-# output file name
-file_output = 'm3.list'
+    # output file name
+    file_output = 'm3.list'
 
-# reading VOTable
-data_vot = astropy.io.votable.parse_single_table (file_votable)
+    # reading VOTable
+    data_vot = astropy.io.votable.parse_single_table (file_votable)
 
-# printing data type
-print (f'data type of "data_vot" = {type (data_vot)}')
+    # printing data type
+    print (f'data type of "data_vot" = {type (data_vot)}')
+
+# executing main function
+if (__name__ == '__main__'):
+    main ()
