@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/04/29 11:48:25 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/04 11:52:53 (UT+08:00) daisuke>
 #
 
 # importing astropy module
@@ -12,42 +12,48 @@ import astropy.wcs
 import matplotlib.figure
 import matplotlib.backends.backend_agg
 
-# input file name
-file_input = 'm1.fits'
+# main function
+def main ():
+    # input file name
+    file_input = 'm1.fits'
 
-# output file name
-file_output = 'm1.png'
+    # output file name
+    file_output = 'm1.png'
 
-# resolution in DPI
-resolution_dpi = 150.0
+    # resolution in DPI
+    resolution_dpi = 150.0
 
-# colour map
-colour_map = 'bone'
+    # colour map
+    colour_map = 'bone'
 
-# reading FITS file
-with astropy.io.fits.open (file_input) as hdu:
-    # reading header
-    header = hdu[0].header
-    # WCS information
-    wcs = astropy.wcs.WCS (header)
-    # reading image
-    image  = hdu[0].data
+    # reading FITS file
+    with astropy.io.fits.open (file_input) as hdu:
+        # reading header
+        header = hdu[0].header
+        # WCS information
+        wcs = astropy.wcs.WCS (header)
+        # reading image
+        image  = hdu[0].data
 
-# making objects "fig", "canvas", and "ax"
-fig    = matplotlib.figure.Figure ()
-canvas = matplotlib.backends.backend_agg.FigureCanvasAgg (fig)
-ax     = fig.add_subplot (111, projection=wcs)
+    # making objects "fig", "canvas", and "ax"
+    fig    = matplotlib.figure.Figure ()
+    canvas = matplotlib.backends.backend_agg.FigureCanvasAgg (fig)
+    ax     = fig.add_subplot (111, projection=wcs)
 
-# axes
-ax.set_title (file_input)
-ax.set_xlabel ('Right Ascension')
-ax.set_ylabel ('Declination')
+    # axes
+    ax.set_title (file_input)
+    ax.set_xlabel ('Right Ascension')
+    ax.set_ylabel ('Declination')
 
-# plotting image
-norm = astropy.visualization.mpl_normalize.ImageNormalize \
-    ( stretch=astropy.visualization.AsinhStretch () )
-im = ax.imshow (image, origin='lower', cmap=colour_map, norm=norm)
-fig.colorbar (im)
+    # plotting image
+    norm = astropy.visualization.mpl_normalize.ImageNormalize \
+        ( stretch=astropy.visualization.AsinhStretch () )
+    im = ax.imshow (image, origin='lower', cmap=colour_map, norm=norm)
+    fig.colorbar (im)
 
-# saving file
-fig.savefig (file_output, dpi=resolution_dpi)
+    # saving file
+    fig.savefig (file_output, dpi=resolution_dpi)
+
+# executing main function
+if (__name__ == '__main__'):
+    main ()
