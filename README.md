@@ -1,7 +1,7 @@
 # Astroinformatics
 
 ```
-Time-stamp: <2026/11/22 13:00:41 (UT+08:00) daisuke>
+Time-stamp: <2026/12/04 11:45:52 (UT+08:00) daisuke>
 ```
 
 This is a repository for the course "Astroinformatics" (course ID: AS6095) offered at the Institute of Astronomy, National Central University from September 2026 to December 2026.
@@ -82,3 +82,5 @@ This is a repository for the course "Astroinformatics" (course ID: AS6095) offer
   - https://colab.research.google.com/drive/1g5m8IIS9gHpY_060YYQDuZ3FuwHJ6_jf?usp=sharing
 - Session s04a
   - https://colab.research.google.com/drive/1fE7_u6TmJhhbDHuKwxXqw458YYARztf2?usp=sharing
+- Session s05a
+  - https://colab.research.google.com/drive/1zvPG8jZfjWb70VoScU05MpNjhFYmjMle?usp=sharing
