@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/04 11:54:06 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/06 18:49:49 (UT+08:00) daisuke>
 #
 
 # importing astropy module
@@ -36,11 +36,29 @@ def main ():
     u_arcmin = astropy.units.arcmin
 
     # name resolver
-    result_simbad = astroquery.simbad.Simbad.query_object (target)
+    # list of simbad mirror servers
+    list_simbad_servers = [ 'simbad.cds.unistra.fr', \
+                            'simbad.harvard.edu', \
+                            'simbad.idia.ac.za' ]
+    query_result = None
+    # trying simbad mirror servers
+    for i in range ( len (list_simbad_servers) ):
+        try:
+            sim = astroquery.simbad.Simbad (simbad_server=list_simbad_servers[i])
+            query_result = sim.query_object (target)
+            if (query_result is not None):
+                break
+        except Exception as err:
+            print (f'WARNING: {list_simbad_servers[i]} is not working...')
+            print (f'WARNING: {err}')
+    # if all the mirror servers are not working, then stopping the script
+    if (query_result is None):
+        print (f'ERROR: none of Simbad mirror servers is working.')
+        sys.exit (1)
 
     # coordinate from Simbad
-    obj_ra  = result_simbad['ra'][0]
-    obj_dec = result_simbad['dec'][0]
+    obj_ra  = query_result['ra'][0]
+    obj_dec = query_result['dec'][0]
 
     # using skycoord of astropy
     coord = astropy.coordinates.SkyCoord (obj_ra, obj_dec, frame='icrs', unit=u_deg)
