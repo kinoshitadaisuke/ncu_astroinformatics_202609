@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/04 11:54:23 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/06 18:51:15 (UT+08:00) daisuke>
 #
 
 # importing argparse
@@ -10,6 +10,7 @@ import argparse
 # importing astropy module
 import astropy.units
 import astropy.coordinates
+import astropy.table
 
 # importing astroquery module
 import astroquery.simbad
@@ -18,8 +19,14 @@ import astroquery.gaia
 # importing ssl module
 import ssl
 
+# importing os module
+import os
+
 # main function
 def main ():
+    # PID
+    pid = os.getpid ()
+
     # allow insecure downloading
     ssl._create_default_https_context = ssl._create_unverified_context
 
@@ -52,11 +59,29 @@ def main ():
     u_arcmin = astropy.units.arcmin
 
     # name resolver
-    result_simbad = astroquery.simbad.Simbad.query_object (target)
+    # list of simbad mirror servers
+    list_simbad_servers = [ 'simbad.cds.unistra.fr', \
+                            'simbad.harvard.edu', \
+                            'simbad.idia.ac.za' ]
+    query_result = None
+    # trying simbad mirror servers
+    for i in range ( len (list_simbad_servers) ):
+        try:
+            sim = astroquery.simbad.Simbad (simbad_server=list_simbad_servers[i])
+            query_result = sim.query_object (target)
+            if (query_result is not None):
+                break
+        except Exception as err:
+            print (f'WARNING: {list_simbad_servers[i]} is not working...')
+            print (f'WARNING: {err}')
+    # if all the mirror servers are not working, then stopping the script
+    if (query_result is None):
+        print (f'ERROR: none of Simbad mirror servers is working.')
+        sys.exit (1)
 
     # coordinate from Simbad
-    obj_ra  = result_simbad['ra'][0]
-    obj_dec = result_simbad['dec'][0]
+    obj_ra  = query_result['ra'][0]
+    obj_dec = query_result['dec'][0]
 
     # using skycoord of astropy
     coord = astropy.coordinates.SkyCoord (obj_ra, obj_dec, frame='icrs', unit=u_deg)
@@ -74,31 +99,60 @@ def main ():
     print (f" RA  = {ra_hms:>20s} = {ra_deg:10.6f} deg")
     print (f" Dec = {dec_dms:>20s} = {dec_deg:+10.6f} deg")
 
-    # command for database query
-    table  = f"gaiadr3.gaia_source"
-    field  = f"*"
-    point  = f"POINT({ra_deg:8.4f},{dec_deg:8.4f})"
-    circle = f"CIRCLE(ra,dec,{radius_deg})"
-    query  = f"SELECT {field} from {table} WHERE 1=CONTAINS({point},{circle});"
+    # making an empty list for storing data
+    list_stars = []
+    
+    # list for magnitudes
+    list_mag = [0.0, 10.0, 12.0, 14.0, 16.0, 17.0, 18.0, 18.5, \
+                19.0, 19.2, 19.4, 19.6, 19.8, \
+                20.0, 20.25, 20.5, 20.6, 20.7, 20.8, 20.9, \
+                21.0, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, \
+                22.0, 22.05, 22.1, 22.15, 22.2, 22.25, 22.3, 22.4, 22.6, 22.8, \
+                23.0, 24.0, 30.0]
 
-    # printing SQL query for Gaia database
-    print (f"SQL query for Gaia database:")
-    print (f" {query}")
+    # fetching Gaia DR3 data
+    for i in range (len (list_mag) - 1):
+        # temporary file
+        file_tmp = f'/tmp/gaia_dr3_{pid}_{i:03d}.vot.gz'
+        
+        # magnitude range
+        mag_min = list_mag[i]
+        mag_max = list_mag[i+1]
+    
+        # command for database query
+        table    = f"gaiadr3.gaia_source"
+        field    = f"*"
+        point    = f"POINT({ra_deg:8.4f},{dec_deg:8.4f})"
+        circle   = f"CIRCLE(ra,dec,{radius_deg})"
+        mag_cond = f"phot_g_mean_mag >= {mag_min} AND phot_g_mean_mag < {mag_max}"
+        query    = f"SELECT {field} from {table} WHERE 1=CONTAINS({point},{circle}) AND {mag_cond};"
 
-    # sending a job to Gaia database
-    job = astroquery.gaia.Gaia.launch_job_async (query, dump_to_file=True, \
-                                                 output_format="votable_gzip", \
-                                                 output_file=file_output, \
-                                                 verbose=True)
+        # printing SQL query for Gaia database
+        print (f"SQL query for Gaia database:")
+        print (f" {query}")
 
-    # printing query to Gaia database
-    print (job)
+        # sending a job to Gaia database
+        job = astroquery.gaia.Gaia.launch_job_async (query, dump_to_file=True, \
+                                                     output_format="votable_gzip", \
+                                                     output_file=file_tmp, \
+                                                     verbose=True)
 
-    # getting results
-    results = job.get_results ()
+        # printing query to Gaia database
+        print (job)
 
-    # printing results
-    print (results)
+        # getting results
+        results = job.get_results ()
+
+        # printing results
+        print (results)
+
+        # appending data to the list
+        if (len (results) > 0):
+            list_stars.append (results)
+
+    # combining all the downloaded data and making a single VOTable file
+    merged = astropy.table.vstack (list_stars, metadata_conflicts="silent")
+    merged.write (file_output, format="votable", overwrite=True)
 
 # executing main function
 if (__name__ == '__main__'):
