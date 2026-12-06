@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/04 11:56:11 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/05 13:54:33 (UT+08:00) daisuke>
 #
 
 # importing argparse module
@@ -43,7 +43,7 @@ def main ():
     table = astropy.io.votable.parse_single_table (file_votable).to_table ()
 
     # data
-    data_id        = numpy.array (table['SOURCE_ID'])
+    data_id        = numpy.array (table['source_id'])
     data_ra        = numpy.array (table['ra'])
     data_dec       = numpy.array (table['dec'])
     data_parallax  = numpy.array (table['parallax'])
