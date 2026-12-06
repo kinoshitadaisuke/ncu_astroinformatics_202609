@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/04 11:55:49 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/05 12:35:46 (UT+08:00) daisuke>
 #
 
 # importing argparse module
@@ -49,7 +49,7 @@ def main ():
         print (f'Finished reading VOTable file "{file_votable}"!')
 
     # data
-    data_id        = numpy.array (table['SOURCE_ID'])
+    data_id        = numpy.array (table['source_id'])
     data_ra        = numpy.array (table['ra'])
     data_dec       = numpy.array (table['dec'])
     data_parallax  = numpy.array (table['parallax'])
