@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Time-stamp: <2026/12/06 18:51:15 (UT+08:00) daisuke>
+# Time-stamp: <2026/12/11 12:19:47 (UT+08:00) daisuke>
 #
 
 # importing argparse
@@ -21,6 +21,9 @@ import ssl
 
 # importing os module
 import os
+
+# importing time module
+import time
 
 # main function
 def main ():
@@ -43,6 +46,10 @@ def main ():
     parser.add_argument ('-o', '--output', help='output file name')
     parser.add_argument ('-r', '--radius', type=float, \
                          help='radius of search in arcmin')
+    parser.add_argument ('-u', '--username', default='', \
+                         help='user name for ESA/Cosmos system')
+    parser.add_argument ('-p', '--password', default='', \
+                         help='password for ESA/Cosmos system')
 
     # command-line argument analysis
     args = parser.parse_args ()
@@ -52,6 +59,8 @@ def main ():
     file_output   = args.output
     radius_arcmin = args.radius
     radius_deg    = radius_arcmin / 60.0
+    myusername    = args.username
+    mypassword    = args.password
 
     # units
     u_deg    = astropy.units.deg
@@ -103,12 +112,14 @@ def main ():
     list_stars = []
     
     # list for magnitudes
-    list_mag = [0.0, 10.0, 12.0, 14.0, 16.0, 17.0, 18.0, 18.5, \
-                19.0, 19.2, 19.4, 19.6, 19.8, \
-                20.0, 20.25, 20.5, 20.6, 20.7, 20.8, 20.9, \
-                21.0, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, \
-                22.0, 22.05, 22.1, 22.15, 22.2, 22.25, 22.3, 22.4, 22.6, 22.8, \
-                23.0, 24.0, 30.0]
+    list_mag = [0.0, 10.0, 15.0, 20.0, 25.0, 30.0] 
+
+    # login to Gaia Archive system
+    if (myusername != ''):
+        try:
+            astroquery.gaia.Gaia.login (user=myusername, password=mypassword)
+        except:
+            print (f'WARNING: login to Gaia Archive failed.')
 
     # fetching Gaia DR3 data
     for i in range (len (list_mag) - 1):
